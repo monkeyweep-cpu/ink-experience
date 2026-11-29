@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
 import type { Gender } from "../types";
 import { SKIN_TONES } from "../types";
 
@@ -15,6 +16,32 @@ interface GlbBodyProps {
 const MODEL: Record<Gender, string> = {
   woman: "/models/woman.glb",
   man: "/models/man.glb",
+};
+
+/** Explicit framing per asset — skinned Mixamo/RPM bounds are unreliable. */
+const FIT: Record<
+  Gender,
+  {
+    scale: number;
+    position: [number, number, number];
+    rotation: [number, number, number];
+    tattoo: [number, number, number];
+  }
+> = {
+  woman: {
+    // Michelle (Mixamo)
+    scale: 1.05,
+    position: [0, -0.95, 0],
+    rotation: [0, 0, 0],
+    tattoo: [0, 1.22, 0.18],
+  },
+  man: {
+    // Ready Player Me sample — faces +Z toward camera by default
+    scale: 1.05,
+    position: [0, -0.95, 0],
+    rotation: [0, 0, 0],
+    tattoo: [0, 1.25, 0.16],
+  },
 };
 
 function createTattooTexture(text: string, inkColor: string): THREE.CanvasTexture {
@@ -46,49 +73,29 @@ function createTattooTexture(text: string, inkColor: string): THREE.CanvasTextur
   return texture;
 }
 
-function FittedModel({
-  url,
-  skin,
-}: {
-  url: string;
-  skin: string;
-}) {
+function FittedModel({ url, skin }: { url: string; skin: string }) {
   const { scene } = useGLTF(url);
   const clone = useMemo(() => {
-    const root = scene.clone(true);
-    const box = new THREE.Box3().setFromObject(root);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
-
-    // Normalize to ~1.75 units tall, feet on y=0
-    const targetHeight = 1.75;
-    const s = targetHeight / Math.max(size.y, 0.001);
-    root.scale.setScalar(s);
-    root.position.set(-center.x * s, -box.min.y * s, -center.z * s);
-
+    const root = cloneSkinned(scene) as THREE.Object3D;
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
-      if (!mesh.isMesh) return;
+      if (!(mesh as THREE.Mesh).isMesh) return;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       const source = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const cloned = source.map((m) => {
         const mat = (m as THREE.Material).clone() as THREE.MeshStandardMaterial;
+        // Soft skin tint while keeping face/body albedo maps for human detail
         if ("color" in mat && mat.color) {
-          mat.color = new THREE.Color(skin);
+          mat.color = new THREE.Color(skin).multiplyScalar(1.05);
         }
-        if ("roughness" in mat) mat.roughness = 0.65;
-        if ("metalness" in mat) mat.metalness = 0.05;
-        // Prefer clean mannequin look: drop busy clothing maps when present
-        if ("map" in mat) mat.map = null;
+        if ("roughness" in mat) mat.roughness = Math.min(mat.roughness ?? 0.7, 0.75);
+        if ("metalness" in mat) mat.metalness = 0.04;
         mat.needsUpdate = true;
         return mat;
       });
       mesh.material = cloned.length === 1 ? cloned[0] : cloned;
     });
-
     return root;
   }, [scene, skin]);
 
@@ -104,6 +111,7 @@ export function GlbBody({
   const group = useRef<THREE.Group>(null);
   const skin = SKIN_TONES[gender];
   const url = MODEL[gender];
+  const fit = FIT[gender];
 
   const tattooTexture = useMemo(
     () => createTattooTexture(tattooText, inkColor),
@@ -117,24 +125,26 @@ export function GlbBody({
     group.current.rotation.y += Math.sin(performance.now() * 0.00025) * 0.00012;
   });
 
-  // Chest tattoo placement relative to normalized ~1.75 figure
-  const tattooY = gender === "woman" ? 1.18 : 1.22;
-  const tattooZ = gender === "woman" ? 0.14 : 0.16;
-
   return (
-    <group ref={group} position={[0, -0.95, 0]}>
-      <FittedModel key={url} url={url} skin={skin} />
-      <group position={[0, tattooY, tattooZ]}>
-        <mesh scale={[tattooSize * 0.7, tattooSize * 0.24, 1]}>
-          <planeGeometry args={[1.05, 0.42]} />
-          <meshBasicMaterial
-            map={tattooTexture}
-            transparent
-            depthWrite={false}
-            side={THREE.DoubleSide}
-            toneMapped={false}
-          />
-        </mesh>
+    <group ref={group}>
+      <group
+        scale={fit.scale}
+        position={fit.position}
+        rotation={fit.rotation}
+      >
+        <FittedModel key={`${url}-${skin}`} url={url} skin={skin} />
+        <group position={fit.tattoo}>
+          <mesh scale={[tattooSize * 0.72, tattooSize * 0.26, 1]}>
+            <planeGeometry args={[1.05, 0.42]} />
+            <meshBasicMaterial
+              map={tattooTexture}
+              transparent
+              depthWrite={false}
+              side={THREE.DoubleSide}
+              toneMapped={false}
+            />
+          </mesh>
+        </group>
       </group>
     </group>
   );
