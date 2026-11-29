@@ -8,7 +8,7 @@ const FOCUS_ORDER: CameraFocus[] = ["torso", "back", "calf"];
 
 const INITIAL: TattooConfig = {
   text: "Pura Vida",
-  size: 0.85,
+  size: 1.05,
   inkColor: INK_COLORS[0].value,
   gender: "woman",
   focus: "torso",

@@ -22,13 +22,15 @@ function createTattooTexture(text: string, inkColor: string): THREE.CanvasTextur
   ctx.fillStyle = inkColor;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 4;
 
   // Script-like serif for tattoo lettering
-  let fontSize = 120;
-  ctx.font = `italic 500 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
-  while (ctx.measureText(display).width > canvas.width - 80 && fontSize > 40) {
+  let fontSize = 140;
+  ctx.font = `italic 600 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
+  while (ctx.measureText(display).width > canvas.width - 64 && fontSize > 48) {
     fontSize -= 4;
-    ctx.font = `italic 500 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
+    ctx.font = `italic 600 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
   }
   ctx.fillText(display, canvas.width / 2, canvas.height / 2);
 
@@ -101,7 +103,7 @@ export function StylizedBody({
   const shoulderW = gender === "woman" ? 0.38 : 0.48;
 
   return (
-    <group ref={group} scale={scale} position={[0, -0.85, 0]}>
+    <group ref={group} scale={scale * 0.88} position={[0, -0.55, 0]}>
       {/* Head */}
       <mesh position={[0, 1.72, 0]} material={skinMat} castShadow>
         <sphereGeometry args={[0.18, 32, 32]} />
@@ -165,9 +167,9 @@ export function StylizedBody({
         material={skinMat}
       />
 
-      {/* Tattoo plane on chest — curved slightly via scale */}
-      <group position={[0, 1.05, 0.29]}>
-        <mesh scale={[tattooSize * 0.85, tattooSize * 0.28, 1]}>
+      {/* Tattoo plane on chest */}
+      <group position={[0, 1.08, 0.3]}>
+        <mesh scale={[tattooSize * 1.05, tattooSize * 0.36, 1]}>
           <planeGeometry args={[1.1, 0.45]} />
           <meshBasicMaterial
             map={tattooTexture}

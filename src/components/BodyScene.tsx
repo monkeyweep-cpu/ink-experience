@@ -10,9 +10,9 @@ const FOCUS_TARGETS: Record<
   CameraFocus,
   { position: [number, number, number]; target: [number, number, number] }
 > = {
-  torso: { position: [0, 0.55, 3.2], target: [0, 0.35, 0] },
-  back: { position: [0, 0.55, -3.2], target: [0, 0.35, 0] },
-  calf: { position: [0.6, -0.55, 2.2], target: [0.15, -0.9, 0] },
+  torso: { position: [0, 0.35, 3.6], target: [0, 0.15, 0] },
+  back: { position: [0, 0.35, -3.6], target: [0, 0.15, 0] },
+  calf: { position: [0.55, -0.35, 2.4], target: [0.12, -0.75, 0] },
 };
 
 function CameraRig({ focus }: { focus: CameraFocus }) {
@@ -67,7 +67,7 @@ export function BodyScene({ config }: BodySceneProps) {
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0.55, 3.2], fov: 35, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.35, 3.6], fov: 35, near: 0.1, far: 40 }}
         gl={{ antialias: true, alpha: true }}
       >
         <color attach="background" args={["#000000"]} />
@@ -89,7 +89,7 @@ export function BodyScene({ config }: BodySceneProps) {
             inkColor={config.inkColor}
           />
           <ContactShadows
-            position={[0, -1.7, 0]}
+            position={[0, -1.45, 0]}
             opacity={0.45}
             scale={8}
             blur={2.4}
