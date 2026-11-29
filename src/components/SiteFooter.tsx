@@ -35,8 +35,8 @@ export function SiteFooter({ onNavigate, onExperience }: SiteFooterProps) {
           </div>
           <div className="footer__col">
             <span className="footer__label">Contacto</span>
-            <a href="mailto:hello@theinkexperience.studio">
-              hello@theinkexperience.studio
+            <a href="mailto:hola@theinkexperience.studio">
+              hola@theinkexperience.studio
             </a>
             <span className="footer__muted">Solo con cita</span>
           </div>
@@ -44,7 +44,7 @@ export function SiteFooter({ onNavigate, onExperience }: SiteFooterProps) {
       </div>
       <div className="footer__bar">
         <span>© {new Date().getFullYear()} THE INK EXPERIENCE</span>
-        <span>Atelier de lettering</span>
+        <span>Atelier de tipografía</span>
       </div>
     </footer>
   );

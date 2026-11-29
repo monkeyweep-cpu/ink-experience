@@ -21,15 +21,19 @@ export function Hero({ onEnter }: HeroProps) {
     >
       <div className="hero__atmosphere" aria-hidden>
         <div className="hero__orb" />
+        <div className="hero__orb hero__orb--soft" />
         <div className="hero__grain" />
         <div className="hero__vignette" />
+        <div className="hero__rule" />
       </div>
       <div className="hero__content">
+        <p className="hero__eyebrow">Atelier de tinta</p>
         <h1 className="hero__brand">
           THE INK
           <br />
           EXPERIENCE
         </h1>
+        <div className="hero__divider" aria-hidden />
         <p className="hero__line">Para siempre</p>
         <div className="hero__actions">
           <button type="button" className="hero__cta" onClick={handleEnter}>

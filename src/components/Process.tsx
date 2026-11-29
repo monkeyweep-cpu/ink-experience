@@ -1,3 +1,5 @@
+import { useReveal } from "../hooks/useReveal";
+
 const STEPS = [
   {
     n: "01",
@@ -12,13 +14,15 @@ const STEPS = [
   {
     n: "03",
     title: "Tinta",
-    body: "En el estudio colocamos el stencil final, ajustamos a tu anatomía y ejecutamos con precisión silenciosa.",
+    body: "En el estudio colocamos la plantilla final, ajustamos a tu anatomía y ejecutamos con precisión silenciosa.",
   },
 ] as const;
 
 export function Process() {
+  const ref = useReveal<HTMLElement>();
+
   return (
-    <section className="section process" id="process">
+    <section className="section process reveal" id="process" ref={ref}>
       <div className="section__inner">
         <p className="section__eyebrow">Cómo funciona</p>
         <h2 className="section__title">De la palabra a la piel</h2>
