@@ -45,6 +45,7 @@ export function Sidebar({
         <input
           id="tattoo-text"
           type="text"
+          className="sidebar__text-input"
           value={config.text}
           maxLength={24}
           placeholder="Your words"

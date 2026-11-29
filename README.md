@@ -1,6 +1,6 @@
 # THE INK EXPERIENCE
 
-Premium 3D text-tattoo configurator — immersive intro, then a split-panel viewer where you place live lettering on a rotatable body.
+Premium dark-luxury tattoo atelier site with an immersive intro, studio story, process, lettering gallery, booking CTA, and a 3D text-tattoo configurator (React Three Fiber).
 
 ## Develop
 
@@ -16,9 +16,11 @@ npm run build
 npm run preview
 ```
 
-## How to use
+## Navigate
 
-1. Open the site and click **Begin** on the hero.
-2. Drag the body to rotate; use **torso / back / calf** to reframe the camera.
-3. Edit **TEXT**, drag **SIZE**, pick an **Ink** swatch, and toggle **woman / man**.
-4. **Back** returns to the intro; **Next** steps the camera focus.
+1. Hero — brand + **Begin** (opens 3D configurator) or scroll to studio
+2. Studio / Process / Gallery / Book — site sections via nav or scroll
+3. **Experience** (nav) or **Open configurator** — live text on a rotatable body
+4. Configurator **Back** returns to the site
+
+Drag the body, edit TEXT / SIZE / Ink, toggle woman·man, use torso / back / calf focus.
