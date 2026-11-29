@@ -3,16 +3,16 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, OrbitControls } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
-import { StylizedBody } from "./StylizedBody";
+import { GlbBody } from "./GlbBody";
 import type { CameraFocus, TattooConfig } from "../types";
 
 const FOCUS_TARGETS: Record<
   CameraFocus,
   { position: [number, number, number]; target: [number, number, number] }
 > = {
-  torso: { position: [0, 0.35, 3.6], target: [0, 0.15, 0] },
-  back: { position: [0, 0.35, -3.6], target: [0, 0.15, 0] },
-  calf: { position: [0.55, -0.35, 2.4], target: [0.12, -0.75, 0] },
+  torso: { position: [0, 0.45, 3.2], target: [0, 0.25, 0] },
+  back: { position: [0, 0.45, -3.2], target: [0, 0.25, 0] },
+  calf: { position: [0.5, -0.35, 2.3], target: [0.1, -0.55, 0] },
 };
 
 function CameraRig({ focus }: { focus: CameraFocus }) {
@@ -67,35 +67,35 @@ export function BodyScene({ config }: BodySceneProps) {
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0.35, 3.6], fov: 35, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.45, 3.2], fov: 35, near: 0.1, far: 40 }}
         gl={{ antialias: true, alpha: true }}
       >
         <color attach="background" args={["#000000"]} />
-        <ambientLight intensity={0.35} />
+        <ambientLight intensity={0.4} />
         <directionalLight
           position={[3, 5, 4]}
-          intensity={1.15}
+          intensity={1.2}
           castShadow
           shadow-mapSize={[1024, 1024]}
         />
-        <directionalLight position={[-3, 2, -2]} intensity={0.35} color="#c8b8a0" />
-        <spotLight position={[0, 4, 2]} intensity={0.6} angle={0.45} penumbra={0.8} />
+        <directionalLight position={[-3, 2, -2]} intensity={0.4} color="#c8b8a0" />
+        <spotLight position={[0, 4, 2]} intensity={0.65} angle={0.45} penumbra={0.8} />
 
         <Suspense fallback={null}>
-          <StylizedBody
+          <GlbBody
             gender={config.gender}
             tattooText={config.text}
             tattooSize={config.size}
             inkColor={config.inkColor}
           />
           <ContactShadows
-            position={[0, -1.45, 0]}
-            opacity={0.45}
+            position={[0, -0.98, 0]}
+            opacity={0.5}
             scale={8}
             blur={2.4}
             far={4}
           />
-          <Environment preset="studio" environmentIntensity={0.35} />
+          <Environment preset="studio" environmentIntensity={0.4} />
         </Suspense>
 
         <CameraRig focus={config.focus} />

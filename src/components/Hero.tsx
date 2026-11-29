@@ -17,7 +17,7 @@ export function Hero({ onEnter }: HeroProps) {
     <section
       className={`hero hero--site${exiting ? " hero__exit" : ""}`}
       id="top"
-      aria-label="Intro"
+      aria-label="Introducción"
     >
       <div className="hero__atmosphere" aria-hidden>
         <div className="hero__orb" />
@@ -30,10 +30,10 @@ export function Hero({ onEnter }: HeroProps) {
           <br />
           EXPERIENCE
         </h1>
-        <p className="hero__line">Forever</p>
+        <p className="hero__line">Para siempre</p>
         <div className="hero__actions">
           <button type="button" className="hero__cta" onClick={handleEnter}>
-            Begin
+            Comenzar
           </button>
           <button
             type="button"
@@ -42,7 +42,7 @@ export function Hero({ onEnter }: HeroProps) {
               document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" })
             }
           >
-            Discover the studio
+            Descubre el estudio
           </button>
         </div>
       </div>

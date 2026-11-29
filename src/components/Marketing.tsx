@@ -39,16 +39,16 @@ export function Marketing({ onExperience }: MarketingProps) {
       <Gallery />
       <section className="section experience-cta" aria-labelledby="exp-cta-title">
         <div className="section__inner experience-cta__inner">
-          <p className="section__eyebrow">The experience</p>
+          <p className="section__eyebrow">La experiencia</p>
           <h2 className="section__title" id="exp-cta-title">
-            See it on the body
+            Véalo en el cuerpo
           </h2>
           <p className="section__lede">
-            Place your words on a rotatable figure — live text, size, and ink —
-            before you book the chair.
+            Coloca tus palabras sobre una figura que puedes girar — texto en
+            vivo, tamaño y tinta — antes de reservar tu cita.
           </p>
           <button type="button" className="hero__cta" onClick={onExperience}>
-            Open configurator
+            Abrir configurador
           </button>
         </div>
       </section>

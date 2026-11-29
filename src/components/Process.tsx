@@ -1,18 +1,18 @@
 const STEPS = [
   {
     n: "01",
-    title: "Consult",
-    body: "Share the words, placement, and feeling. We refine letterforms and scale before anything touches skin.",
+    title: "Consulta",
+    body: "Comparte las palabras, el lugar y la sensación. Refinamos tipografías y escala antes de tocar la piel.",
   },
   {
     n: "02",
-    title: "See it",
-    body: "Preview your text on the body in our 3D experience — rotate, resize, and choose ink tone in real time.",
+    title: "Visualízalo",
+    body: "Mira tu texto sobre el cuerpo en nuestra experiencia 3D — gira, cambia el tamaño y el tono de tinta en tiempo real.",
   },
   {
     n: "03",
-    title: "Ink",
-    body: "In the studio, we place the final stencil, adjust to your anatomy, and execute with quiet precision.",
+    title: "Tinta",
+    body: "En el estudio colocamos el stencil final, ajustamos a tu anatomía y ejecutamos con precisión silenciosa.",
   },
 ] as const;
 
@@ -20,8 +20,8 @@ export function Process() {
   return (
     <section className="section process" id="process">
       <div className="section__inner">
-        <p className="section__eyebrow">How it works</p>
-        <h2 className="section__title">From word to skin</h2>
+        <p className="section__eyebrow">Cómo funciona</p>
+        <h2 className="section__title">De la palabra a la piel</h2>
         <ol className="process__list">
           {STEPS.map((s) => (
             <li key={s.n} className="process__item">

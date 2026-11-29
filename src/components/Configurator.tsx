@@ -6,6 +6,12 @@ import { INK_COLORS } from "../types";
 
 const FOCUS_ORDER: CameraFocus[] = ["torso", "back", "calf"];
 
+const FOCUS_LABELS: Record<CameraFocus, string> = {
+  torso: "Torso",
+  back: "Espalda",
+  calf: "Pantorrilla",
+};
+
 const INITIAL: TattooConfig = {
   text: "Pura Vida",
   size: 0.9,
@@ -45,8 +51,8 @@ export function Configurator({ onExit }: ConfiguratorProps) {
   return (
     <div className="config">
       <div className="config__stage">
-        <h2 className="config__heading">See it on the body</h2>
-        <div className="config__focus" role="group" aria-label="Camera focus">
+        <h2 className="config__heading">Véalo en el cuerpo</h2>
+        <div className="config__focus" role="group" aria-label="Enfoque de cámara">
           {FOCUS_ORDER.map((f) => (
             <button
               key={f}
@@ -57,7 +63,7 @@ export function Configurator({ onExit }: ConfiguratorProps) {
                 patch({ focus: f });
               }}
             >
-              {f}
+              {FOCUS_LABELS[f]}
             </button>
           ))}
         </div>

@@ -17,22 +17,25 @@ export function Sidebar({
   canGoBack,
 }: SidebarProps) {
   return (
-    <aside className="sidebar" aria-label="Tattoo controls">
-      <div className="sidebar__font-preview" aria-label="Style Orchid">
+    <aside className="sidebar" aria-label="Controles del tatuaje">
+      <div className="sidebar__font-preview" aria-label="Estilo Orchid">
         Orchid
       </div>
 
       <div className="sidebar__field">
-        <span className="sidebar__label">Model</span>
-        <div className="sidebar__toggle" role="group" aria-label="Model gender">
-          {(["woman", "man"] as Gender[]).map((g) => (
+        <span className="sidebar__label">Modelo</span>
+        <div className="sidebar__toggle" role="group" aria-label="Género del modelo">
+          {([
+            ["woman", "Mujer"],
+            ["man", "Hombre"],
+          ] as [Gender, string][]).map(([g, label]) => (
             <button
               key={g}
               type="button"
               className={`toggle-btn${config.gender === g ? " is-active" : ""}`}
               onClick={() => onChange({ gender: g })}
             >
-              {g}
+              {label}
             </button>
           ))}
         </div>
@@ -40,7 +43,7 @@ export function Sidebar({
 
       <div className="sidebar__field">
         <label className="sidebar__label" htmlFor="tattoo-text">
-          Text
+          Texto
         </label>
         <input
           id="tattoo-text"
@@ -48,7 +51,7 @@ export function Sidebar({
           className="sidebar__text-input"
           value={config.text}
           maxLength={24}
-          placeholder="Your words"
+          placeholder="Tus palabras"
           onChange={(e) => onChange({ text: e.target.value })}
           autoComplete="off"
           spellCheck={false}
@@ -57,7 +60,7 @@ export function Sidebar({
 
       <div className="sidebar__field">
         <label className="sidebar__label" htmlFor="tattoo-size">
-          Size
+          Tamaño
         </label>
         <input
           id="tattoo-size"
@@ -74,8 +77,8 @@ export function Sidebar({
       </div>
 
       <div className="sidebar__field">
-        <span className="sidebar__label">Ink</span>
-        <div className="sidebar__swatches" role="listbox" aria-label="Ink color">
+        <span className="sidebar__label">Tinta</span>
+        <div className="sidebar__swatches" role="listbox" aria-label="Color de tinta">
           {INK_COLORS.map((c) => (
             <button
               key={c.id}
@@ -98,10 +101,10 @@ export function Sidebar({
           onClick={onBack}
           disabled={!canGoBack}
         >
-          Back
+          Atrás
         </button>
         <button type="button" className="nav-btn nav-btn--primary" onClick={onNext}>
-          Next
+          Siguiente
         </button>
       </div>
     </aside>

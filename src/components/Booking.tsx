@@ -6,11 +6,11 @@ export function Booking({ onExperience }: BookingProps) {
   return (
     <section className="section booking" id="book">
       <div className="section__inner booking__inner">
-        <p className="section__eyebrow">Appointments</p>
-        <h2 className="section__title">Book your session</h2>
+        <p className="section__eyebrow">Citas</p>
+        <h2 className="section__title">Agenda tu sesión</h2>
         <p className="section__lede booking__lede">
-          Tell us your words and preferred placement. We reply with availability
-          and a short consult to lock the design.
+          Cuéntanos tus palabras y el lugar preferido. Respondemos con
+          disponibilidad y una consulta breve para cerrar el diseño.
         </p>
 
         <form
@@ -20,28 +20,28 @@ export function Booking({ onExperience }: BookingProps) {
           }}
         >
           <label className="booking__field">
-            <span className="sidebar__label">Name</span>
-            <input type="text" name="name" placeholder="Your name" required />
+            <span className="sidebar__label">Nombre</span>
+            <input type="text" name="name" placeholder="Tu nombre" required />
           </label>
           <label className="booking__field">
-            <span className="sidebar__label">Email</span>
-            <input type="email" name="email" placeholder="you@email.com" required />
+            <span className="sidebar__label">Correo</span>
+            <input type="email" name="email" placeholder="tu@email.com" required />
           </label>
           <label className="booking__field booking__field--full">
-            <span className="sidebar__label">Words & placement</span>
+            <span className="sidebar__label">Palabras y ubicación</span>
             <textarea
               name="message"
               rows={4}
-              placeholder="Pura Vida · chest · medium"
+              placeholder="Pura Vida · pecho · mediano"
               required
             />
           </label>
           <div className="booking__actions">
             <button type="submit" className="hero__cta booking__submit">
-              Request consult
+              Pedir consulta
             </button>
             <button type="button" className="booking__ghost" onClick={onExperience}>
-              Or try it on the body first
+              O pruébalo primero en el cuerpo
             </button>
           </div>
         </form>

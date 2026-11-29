@@ -1,10 +1,10 @@
 const PIECES = [
-  { text: "Pura Vida", style: "Orchid", place: "Chest" },
-  { text: "Fuerza", style: "Script", place: "Rib" },
-  { text: "Forever", style: "Editorial", place: "Forearm" },
-  { text: "Still", style: "Fine line", place: "Collarbone" },
-  { text: "Voyage", style: "Orchid", place: "Calf" },
-  { text: "Amor", style: "Script", place: "Shoulder" },
+  { text: "Pura Vida", style: "Orchid", place: "Pecho" },
+  { text: "Fuerza", style: "Script", place: "Costilla" },
+  { text: "Forever", style: "Editorial", place: "Antebrazo" },
+  { text: "Still", style: "Línea fina", place: "Clavícula" },
+  { text: "Voyage", style: "Orchid", place: "Pantorrilla" },
+  { text: "Amor", style: "Script", place: "Hombro" },
 ] as const;
 
 export function Gallery() {
@@ -12,10 +12,10 @@ export function Gallery() {
     <section className="section gallery" id="gallery">
       <div className="section__inner">
         <p className="section__eyebrow">Lettering</p>
-        <h2 className="section__title">Style showcase</h2>
+        <h2 className="section__title">Estilos en muestra</h2>
         <p className="section__lede">
-          A sample of text work we place most often — each piece sized to the
-          body, never stamped as decoration.
+          Una selección del trabajo tipográfico que más colocamos — cada pieza
+          medida al cuerpo, nunca como un sello decorativo.
         </p>
         <ul className="gallery__grid">
           {PIECES.map((p) => (

@@ -5,10 +5,10 @@ interface NavProps {
 }
 
 const LINKS = [
-  { id: "studio", label: "Studio" },
-  { id: "process", label: "Process" },
-  { id: "gallery", label: "Gallery" },
-  { id: "book", label: "Book" },
+  { id: "studio", label: "Estudio" },
+  { id: "process", label: "Proceso" },
+  { id: "gallery", label: "Galería" },
+  { id: "book", label: "Cita" },
 ] as const;
 
 export function Nav({ onNavigate, onExperience, solid }: NavProps) {
@@ -18,11 +18,11 @@ export function Nav({ onNavigate, onExperience, solid }: NavProps) {
         type="button"
         className="nav__brand"
         onClick={() => onNavigate("top")}
-        aria-label="THE INK EXPERIENCE home"
+        aria-label="THE INK EXPERIENCE inicio"
       >
         THE INK EXPERIENCE
       </button>
-      <nav className="nav__links" aria-label="Primary">
+      <nav className="nav__links" aria-label="Principal">
         {LINKS.map((l) => (
           <button
             key={l.id}
@@ -34,7 +34,7 @@ export function Nav({ onNavigate, onExperience, solid }: NavProps) {
           </button>
         ))}
         <button type="button" className="nav__cta" onClick={onExperience}>
-          Experience
+          Experiencia
         </button>
       </nav>
     </header>
