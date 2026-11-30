@@ -1,2 +1,1 @@
-Man body GLB: CC0 1.0 (Grab3D man-base-character) — public domain, no attribution required.
-Woman body GLB: existing project asset.
+Mannequin GLB: CC0 nude male base (orange-juice-games), oriented feet-at-0, meshopt. Used for Hombre and Mujer (featureless, no clothes).

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { invalidate, useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -16,16 +16,12 @@ interface GlbBodyProps {
   skinTone: string;
 }
 
+/** Same nude mannequin for both — featureless, no clothes (Mixamo woman had face/clothes geometry). */
 const MODEL: Record<Gender, string> = {
-  woman: "/models/woman.glb",
-  /** CC0 Grab3D male — shorts, standing A-pose, feet at y=0 */
+  woman: "/models/man.glb",
   man: "/models/man.glb",
 };
 
-/**
- * Man (Grab3D): height 1.80, feet at 0 → lift so feet sit on ContactShadows (−0.98)
- * Woman: Mixamo-scale (proven)
- */
 const FIT: Record<
   Gender,
   {
@@ -35,8 +31,8 @@ const FIT: Record<
   }
 > = {
   woman: {
-    scale: 1.05,
-    position: [0, -0.95, 0],
+    scale: 0.94,
+    position: [0, -0.98, 0],
     rotation: [0, 0, 0],
   },
   man: {
@@ -60,45 +56,44 @@ const TATTOO_POSE: Record<
 > = {
   torso: {
     woman: {
-      position: [0, 1.08, 0.15],
+      position: [0, 1.3, 0.1],
       rotation: [0, 0, 0],
-      wrap: 0.14,
-      baseScale: [0.74, 0.27],
+      wrap: 0.12,
+      baseScale: [0.5, 0.19],
     },
     man: {
-      // Upper chest / sternum on Grab3D (local y, feet=0)
-      position: [0, 1.28, 0.12],
+      position: [0, 1.32, 0.1],
       rotation: [0, 0, 0],
-      wrap: 0.13,
-      baseScale: [0.58, 0.22],
+      wrap: 0.12,
+      baseScale: [0.52, 0.2],
     },
   },
   back: {
     woman: {
-      position: [0, 1.15, -0.13],
+      position: [0, 1.32, -0.09],
       rotation: [0, Math.PI, 0],
-      wrap: 0.14,
-      baseScale: [0.74, 0.27],
+      wrap: 0.12,
+      baseScale: [0.52, 0.19],
     },
     man: {
-      position: [0, 1.3, -0.11],
+      position: [0, 1.34, -0.09],
       rotation: [0, Math.PI, 0],
-      wrap: 0.13,
-      baseScale: [0.6, 0.22],
+      wrap: 0.12,
+      baseScale: [0.54, 0.2],
     },
   },
   calf: {
     woman: {
-      position: [0.16, 0.38, 0.11],
-      rotation: [0.12, 0.4, 0.06],
-      wrap: 0.1,
-      baseScale: [0.48, 0.2],
+      position: [0.13, 0.42, 0.08],
+      rotation: [0.08, 0.25, 0.04],
+      wrap: 0.09,
+      baseScale: [0.32, 0.14],
     },
     man: {
-      position: [0.13, 0.42, 0.1],
-      rotation: [0.08, 0.28, 0.04],
-      wrap: 0.1,
-      baseScale: [0.36, 0.16],
+      position: [0.14, 0.42, 0.08],
+      rotation: [0.08, 0.25, 0.04],
+      wrap: 0.09,
+      baseScale: [0.34, 0.15],
     },
   },
 };
@@ -120,8 +115,8 @@ function createTattooTexture(
   fontId: FontId,
 ): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 384;
+  canvas.width = 512;
+  canvas.height = 192;
   const ctx = canvas.getContext("2d")!;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -129,92 +124,112 @@ function createTattooTexture(
   const cx = canvas.width / 2;
   const cy = canvas.height / 2;
 
-  let fontSize = 118;
+  let fontSize = 64;
   ctx.font = canvasFontSpec(fontId, fontSize);
-  while (ctx.measureText(display).width > canvas.width - 80 && fontSize > 36) {
-    fontSize -= 4;
+  while (ctx.measureText(display).width > canvas.width - 40 && fontSize > 22) {
+    fontSize -= 2;
     ctx.font = canvasFontSpec(fontId, fontSize);
   }
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
-  ctx.miterLimit = 2;
-  ctx.strokeStyle = "rgba(255, 248, 235, 0.22)";
-  ctx.lineWidth = Math.max(5, fontSize * 0.06);
+  // Strong halo so lettering reads on light mannequin skin
+  ctx.strokeStyle = "rgba(255, 250, 240, 0.55)";
+  ctx.lineWidth = Math.max(5, fontSize * 0.1);
   ctx.strokeText(display, cx, cy);
 
   ctx.fillStyle = inkColor;
   ctx.shadowColor = "rgba(0,0,0,0.55)";
-  ctx.shadowBlur = 5;
+  ctx.shadowBlur = 4;
   ctx.shadowOffsetY = 1;
   ctx.fillText(display, cx, cy);
-
   ctx.shadowBlur = 0;
-  ctx.globalAlpha = 0.4;
-  ctx.fillText(display, cx + 0.5, cy + 0.7);
+  ctx.globalAlpha = 0.5;
+  ctx.fillText(display, cx + 0.4, cy + 0.5);
   ctx.globalAlpha = 1;
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = 4;
   texture.needsUpdate = true;
   return texture;
 }
 
-function makeSkinTint(hex: string, map: THREE.Texture | null) {
+function makeMannequinSkin(hex: string) {
   const mat = new THREE.MeshStandardMaterial({
     color: new THREE.Color(hex),
-    map,
-    roughness: 0.55,
-    metalness: 0.04,
-    envMapIntensity: 0.5,
+    roughness: 0.58,
+    metalness: 0.02,
+    envMapIntensity: 0.3,
   });
   mat.emissive = new THREE.Color(hex).multiplyScalar(0.1);
-  mat.emissiveIntensity = 0.12;
+  mat.emissiveIntensity = 0.14;
   return mat;
 }
 
-function FittedModel({
-  url,
-  gender,
-  skin,
-}: {
-  url: string;
-  gender: Gender;
-  skin: string;
-}) {
+function tintMannequin(mats: THREE.MeshStandardMaterial[], hex: string) {
+  const c = new THREE.Color(hex);
+  const e = c.clone().multiplyScalar(0.1);
+  for (const m of mats) {
+    m.color.copy(c);
+    m.emissive.copy(e);
+    m.emissiveIntensity = 0.14;
+  }
+}
+
+function FittedModel({ url, skin }: { url: string; skin: string }) {
   const { scene } = useGLTF(url);
+
   const clone = useMemo(() => {
     const root = cloneSkinned(scene) as THREE.Object3D;
+    const mats: THREE.MeshStandardMaterial[] = [];
 
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (!mesh.isMesh) return;
 
+      const name = mesh.name.toLowerCase();
+      if (
+        name.includes("eye") ||
+        name.includes("teeth") ||
+        name.includes("hair") ||
+        name.includes("beard") ||
+        name.includes("headwear") ||
+        name.includes("glasses") ||
+        name.includes("outfit") ||
+        name.includes("footwear")
+      ) {
+        mesh.visible = false;
+        return;
+      }
+
+      mesh.visible = true;
       mesh.castShadow = true;
       mesh.receiveShadow = true;
-
-      const source = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
-      const src = source as THREE.MeshStandardMaterial | undefined;
-      const map = src?.map ?? null;
-      const normalMap = src?.normalMap ?? null;
-      const roughMap = src?.roughnessMap ?? null;
-      const metalMap = src?.metalnessMap ?? null;
-
-      const mat = makeSkinTint(skin, map);
-      if (normalMap) mat.normalMap = normalMap;
-      if (roughMap) mat.roughnessMap = roughMap;
-      if (metalMap) mat.metalnessMap = metalMap;
-      // Woman / single-mesh assets: keep albedo, multiply tone
-      if (map) {
-        mat.color = new THREE.Color(skin).multiplyScalar(gender === "man" ? 1.02 : 1.06);
-      }
+      const mat = makeMannequinSkin("#c4a07a");
       mesh.material = mat;
+      mats.push(mat);
     });
 
+    root.userData.mannequinMats = mats;
     return root;
-  }, [scene, skin, gender]);
+  }, [scene, url]);
+
+  useLayoutEffect(() => {
+    const mats = (clone.userData.mannequinMats ?? []) as THREE.MeshStandardMaterial[];
+    tintMannequin(mats, skin);
+    invalidate();
+  }, [skin, clone]);
+
+  useEffect(
+    () => () => {
+      const mats = (clone.userData.mannequinMats ?? []) as THREE.MeshStandardMaterial[];
+      for (const m of mats) m.dispose();
+      clone.userData.mannequinMats = [];
+    },
+    [clone],
+  );
 
   return <primitive object={clone} />;
 }
@@ -237,14 +252,14 @@ function ContourTattoo({
     const w = 1;
     const h = 0.4;
     const curve = pose.wrap;
-    const geo = new THREE.PlaneGeometry(w, h, 32, 8);
+    const geo = new THREE.PlaneGeometry(w, h, 16, 4);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const y = pos.getY(i);
       const nx = x / (w / 2);
       const ny = y / (h / 2);
-      pos.setZ(i, curve * (1 - nx * nx) - 0.025 * ny * ny);
+      pos.setZ(i, curve * (1 - nx * nx) - 0.022 * ny * ny);
     }
     geo.computeVertexNormals();
     return geo;
@@ -263,21 +278,14 @@ function ContourTattoo({
       scale={[sx, sy, 1]}
       renderOrder={2}
     >
-      <meshStandardMaterial
+      <meshBasicMaterial
         map={texture}
         transparent
         depthWrite={false}
         depthTest
         side={THREE.DoubleSide}
-        roughness={0.88}
-        metalness={0}
-        opacity={0.97}
-        polygonOffset
-        polygonOffsetFactor={-3}
+        opacity={0.96}
         toneMapped={false}
-        emissive="#ffffff"
-        emissiveIntensity={0.14}
-        emissiveMap={texture}
       />
     </mesh>
   );
@@ -306,23 +314,22 @@ export function GlbBody({
 
   useFrame(() => {
     if (!group.current) return;
-    group.current.rotation.y += Math.sin(performance.now() * 0.00022) * 0.00008;
+    group.current.rotation.y += Math.sin(performance.now() * 0.0002) * 0.00006;
+    invalidate();
   });
+
+  useEffect(() => {
+    invalidate();
+  }, [gender, tattooText, tattooSize, inkColor, focus, fontId, skinTone]);
 
   return (
     <group ref={group}>
       <group scale={fit.scale} position={fit.position} rotation={fit.rotation}>
-        <FittedModel
-          key={`${url}-${skinTone}-${gender}`}
-          url={url}
-          gender={gender}
-          skin={skinTone}
-        />
+        <FittedModel key={`${url}-${gender}`} url={url} skin={skinTone} />
         <ContourTattoo pose={pose} tattooSize={tattooSize} texture={tattooTexture} />
       </group>
     </group>
   );
 }
 
-useGLTF.preload(MODEL.woman);
 useGLTF.preload(MODEL.man);

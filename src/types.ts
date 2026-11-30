@@ -91,8 +91,8 @@ export const SKIN_SWATCHES = [
   { id: "arena", label: "Arena", value: "#d4b396" },
   { id: "miel", label: "Miel", value: "#c4a07a" },
   { id: "canela", label: "Canela", value: "#a67b5b" },
-  { id: "cacao", label: "Cacao", value: "#6b4a36" },
-  { id: "ebano", label: "Ébano", value: "#3d2a1f" },
+  { id: "cacao", label: "Cacao", value: "#7a5640" },
+  { id: "ebano", label: "Ébano", value: "#5c4030" },
 ] as const;
 
 export const DEFAULT_SKIN: Record<Gender, string> = {

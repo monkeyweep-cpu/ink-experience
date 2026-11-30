@@ -33,7 +33,6 @@ export function Configurator({ onExit }: ConfiguratorProps) {
   const patch = useCallback((p: Partial<TattooConfig>) => {
     setConfig((c) => {
       const next = { ...c, ...p };
-      // Sync default skin when switching gender if still on previous default
       if (p.gender && p.gender !== c.gender) {
         const wasDefault =
           c.skinTone === DEFAULT_SKIN.woman || c.skinTone === DEFAULT_SKIN.man;
