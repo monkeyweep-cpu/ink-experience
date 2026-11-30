@@ -10,9 +10,9 @@ const FOCUS_TARGETS: Record<
   CameraFocus,
   { position: [number, number, number]; target: [number, number, number] }
 > = {
-  torso: { position: [0, 0.55, 2.75], target: [0, 0.48, 0] },
-  back: { position: [0, 0.55, -2.75], target: [0, 0.48, 0] },
-  calf: { position: [0.42, -0.22, 2.05], target: [0.08, -0.32, 0] },
+  torso: { position: [0, 0.35, 3.15], target: [0, 0.35, 0] },
+  back: { position: [0, 0.35, -3.15], target: [0, 0.35, 0] },
+  calf: { position: [0.48, -0.28, 2.2], target: [0.1, -0.28, 0] },
 };
 
 function CameraRig({ focus }: { focus: CameraFocus }) {
@@ -77,7 +77,7 @@ export function BodyScene({ config }: BodySceneProps) {
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0.55, 2.75], fov: 34, near: 0.1, far: 40 }}
+        camera={{ position: [0, 0.35, 3.15], fov: 34, near: 0.1, far: 40 }}
         gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
         onCreated={({ gl }) => {
           gl.toneMappingExposure = 1.05;

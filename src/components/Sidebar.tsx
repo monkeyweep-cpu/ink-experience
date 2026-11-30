@@ -62,7 +62,10 @@ export function Sidebar({
               key={g}
               type="button"
               className={`toggle-btn${config.gender === g ? " is-active" : ""}`}
-              onClick={() => onChange({ gender: g })}
+              onClick={() => {
+                onChange({ gender: g });
+                onFocusChange("torso");
+              }}
             >
               {label}
             </button>

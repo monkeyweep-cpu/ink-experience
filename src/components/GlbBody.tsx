@@ -46,16 +46,17 @@ const TATTOO_POSE: Record<
   Record<Gender, { position: [number, number, number]; rotation: [number, number, number] }>
 > = {
   torso: {
-    woman: { position: [0, 1.22, 0.17], rotation: [0, 0, 0] },
-    man: { position: [0, 1.25, 0.15], rotation: [0, 0, 0] },
+    // Midriff / upper abdomen — exposed skin on the crop-top model
+    woman: { position: [0, 1.08, 0.16], rotation: [0, 0, 0] },
+    man: { position: [0, 1.18, 0.14], rotation: [0, 0, 0] },
   },
   back: {
-    woman: { position: [0, 1.2, -0.14], rotation: [0, Math.PI, 0] },
-    man: { position: [0, 1.22, -0.13], rotation: [0, Math.PI, 0] },
+    woman: { position: [0, 1.15, -0.13], rotation: [0, Math.PI, 0] },
+    man: { position: [0, 1.18, -0.12], rotation: [0, Math.PI, 0] },
   },
   calf: {
-    woman: { position: [0.14, 0.42, 0.1], rotation: [0.15, 0.35, 0.08] },
-    man: { position: [0.15, 0.4, 0.1], rotation: [0.15, 0.35, 0.08] },
+    woman: { position: [0.16, 0.38, 0.11], rotation: [0.12, 0.4, 0.06] },
+    man: { position: [0.17, 0.36, 0.11], rotation: [0.12, 0.4, 0.06] },
   },
 };
 
@@ -67,40 +68,39 @@ function createTattooTexture(text: string, inkColor: string): THREE.CanvasTextur
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   const display = text.trim() || " ";
-
-  // Soft edge vignette so ink doesn't read as a hard decal rectangle
-  const fade = ctx.createRadialGradient(
-    canvas.width / 2,
-    canvas.height / 2,
-    canvas.height * 0.15,
-    canvas.width / 2,
-    canvas.height / 2,
-    canvas.width * 0.48,
-  );
-  fade.addColorStop(0, "rgba(0,0,0,0)");
-  fade.addColorStop(1, "rgba(0,0,0,0)");
-
-  ctx.fillStyle = inkColor;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.shadowColor = "rgba(0,0,0,0.35)";
-  ctx.shadowBlur = 4;
-  ctx.shadowOffsetY = 1;
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
 
   let fontSize = 128;
-  ctx.font = `italic 600 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
+  const fontFor = (size: number) =>
+    `italic 600 ${size}px "Cormorant Garamond", "Playfair Display", serif`;
+  ctx.font = fontFor(fontSize);
   while (ctx.measureText(display).width > canvas.width - 96 && fontSize > 44) {
     fontSize -= 4;
-    ctx.font = `italic 600 ${fontSize}px "Cormorant Garamond", "Playfair Display", serif`;
+    ctx.font = fontFor(fontSize);
   }
-  ctx.fillText(display, canvas.width / 2, canvas.height / 2);
 
-  // Subtle second pass for ink density / settled-in-skin feel
-  ctx.globalAlpha = 0.35;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Soft halo so lettering reads on dark clothing and in soft light
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  ctx.strokeStyle = "rgba(255, 248, 235, 0.22)";
+  ctx.lineWidth = Math.max(6, fontSize * 0.08);
+  ctx.strokeText(display, cx, cy);
+
+  ctx.fillStyle = inkColor;
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetY = 1;
+  ctx.fillText(display, cx, cy);
+
+  // Settled-ink second pass
   ctx.shadowBlur = 0;
-  ctx.fillText(display, canvas.width / 2 + 0.5, canvas.height / 2 + 0.5);
+  ctx.globalAlpha = 0.4;
+  ctx.fillText(display, cx + 0.6, cy + 0.6);
   ctx.globalAlpha = 1;
-  void fade;
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;

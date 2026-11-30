@@ -10,9 +10,9 @@ export interface TattooConfig {
 }
 
 export const INK_COLORS = [
-  { id: "ink", label: "Negro", value: "#0a0a0a" },
-  { id: "charcoal", label: "Carbón", value: "#2c2c2c" },
-  { id: "slate", label: "Pizarra", value: "#5a5a5a" },
+  { id: "ink", label: "Negro", value: "#14110f" },
+  { id: "charcoal", label: "Carbón", value: "#2e2a26" },
+  { id: "slate", label: "Pizarra", value: "#5c564e" },
   { id: "umber", label: "Sombra", value: "#4a3728" },
   { id: "sepia", label: "Sepia", value: "#6b4f3a" },
 ] as const;
