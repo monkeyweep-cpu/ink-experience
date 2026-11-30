@@ -1,25 +1,54 @@
-import type { Gender, TattooConfig } from "../types";
+import type { CameraFocus, Gender, TattooConfig } from "../types";
 import { INK_COLORS } from "../types";
+
+const ZONES: { id: CameraFocus; label: string }[] = [
+  { id: "torso", label: "Torso" },
+  { id: "back", label: "Espalda" },
+  { id: "calf", label: "Pierna" },
+];
 
 interface SidebarProps {
   config: TattooConfig;
   onChange: (patch: Partial<TattooConfig>) => void;
+  onFocusChange: (focus: CameraFocus) => void;
   onBack: () => void;
   onNext: () => void;
-  canGoBack: boolean;
+  isLastStep: boolean;
 }
 
 export function Sidebar({
   config,
   onChange,
+  onFocusChange,
   onBack,
   onNext,
-  canGoBack,
+  isLastStep,
 }: SidebarProps) {
+  const sizePct = ((config.size - 0.35) / (1.6 - 0.35)) * 100;
+
   return (
     <aside className="sidebar" aria-label="Controles del tatuaje">
-      <div className="sidebar__font-preview" aria-label="Estilo Orchid">
-        Orchid
+      <div className="sidebar__intro">
+        <div className="sidebar__font-preview" aria-hidden>
+          {config.text.trim() || "Orchid"}
+        </div>
+        <p className="sidebar__style-name">Estilo Orquídea</p>
+      </div>
+
+      <div className="sidebar__field">
+        <span className="sidebar__label">Zona del cuerpo</span>
+        <div className="sidebar__zones" role="group" aria-label="Zona del cuerpo">
+          {ZONES.map((z) => (
+            <button
+              key={z.id}
+              type="button"
+              className={`zone-btn${config.focus === z.id ? " is-active" : ""}`}
+              onClick={() => onFocusChange(z.id)}
+            >
+              {z.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="sidebar__field">
@@ -59,9 +88,12 @@ export function Sidebar({
       </div>
 
       <div className="sidebar__field">
-        <label className="sidebar__label" htmlFor="tattoo-size">
-          Tamaño
-        </label>
+        <div className="sidebar__label-row">
+          <label className="sidebar__label" htmlFor="tattoo-size">
+            Tamaño
+          </label>
+          <span className="sidebar__value">{Math.round(config.size * 100)}%</span>
+        </div>
         <input
           id="tattoo-size"
           type="range"
@@ -69,6 +101,7 @@ export function Sidebar({
           max={1.6}
           step={0.01}
           value={config.size}
+          style={{ ["--range-pct" as string]: `${sizePct}%` }}
           onChange={(e) => onChange({ size: Number(e.target.value) })}
           aria-valuemin={0.35}
           aria-valuemax={1.6}
@@ -95,16 +128,11 @@ export function Sidebar({
       </div>
 
       <div className="sidebar__nav">
-        <button
-          type="button"
-          className="nav-btn"
-          onClick={onBack}
-          disabled={!canGoBack}
-        >
+        <button type="button" className="nav-btn" onClick={onBack}>
           Atrás
         </button>
         <button type="button" className="nav-btn nav-btn--primary" onClick={onNext}>
-          Siguiente
+          {isLastStep ? "Listo" : "Siguiente"}
         </button>
       </div>
     </aside>

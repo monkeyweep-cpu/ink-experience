@@ -6,10 +6,10 @@ import { INK_COLORS } from "../types";
 
 const FOCUS_ORDER: CameraFocus[] = ["torso", "back", "calf"];
 
-const FOCUS_LABELS: Record<CameraFocus, string> = {
-  torso: "Torso",
-  back: "Espalda",
-  calf: "Pantorrilla",
+const FOCUS_HINTS: Record<CameraFocus, string> = {
+  torso: "Vista frontal · pecho",
+  back: "Vista posterior · espalda",
+  calf: "Detalle · pantorrilla",
 };
 
 const INITIAL: TattooConfig = {
@@ -32,6 +32,12 @@ export function Configurator({ onExit }: ConfiguratorProps) {
     setConfig((c) => ({ ...c, ...p }));
   }, []);
 
+  const setFocus = (focus: CameraFocus) => {
+    const idx = FOCUS_ORDER.indexOf(focus);
+    setStep(idx);
+    patch({ focus });
+  };
+
   const handleBack = () => {
     if (step === 0) {
       onExit();
@@ -43,38 +49,40 @@ export function Configurator({ onExit }: ConfiguratorProps) {
   };
 
   const handleNext = () => {
-    const next = Math.min(FOCUS_ORDER.length - 1, step + 1);
+    if (step >= FOCUS_ORDER.length - 1) {
+      onExit();
+      return;
+    }
+    const next = step + 1;
     setStep(next);
     patch({ focus: FOCUS_ORDER[next] });
   };
 
   return (
     <div className="config">
+      <header className="config__top">
+        <p className="config__brand">THE INK EXPERIENCE</p>
+        <button type="button" className="config__exit" onClick={onExit}>
+          Cerrar
+        </button>
+      </header>
+
       <div className="config__stage">
-        <h2 className="config__heading">Véalo en el cuerpo</h2>
-        <div className="config__focus" role="group" aria-label="Enfoque de cámara">
-          {FOCUS_ORDER.map((f) => (
-            <button
-              key={f}
-              type="button"
-              className={`focus-btn${config.focus === f ? " is-active" : ""}`}
-              onClick={() => {
-                setStep(FOCUS_ORDER.indexOf(f));
-                patch({ focus: f });
-              }}
-            >
-              {FOCUS_LABELS[f]}
-            </button>
-          ))}
+        <div className="config__stage-label">
+          <h2 className="config__heading">Véalo en el cuerpo</h2>
+          <p className="config__sub">{FOCUS_HINTS[config.focus]}</p>
         </div>
         <BodyScene config={config} />
+        <p className="config__hint">Arrastra para girar</p>
       </div>
+
       <Sidebar
         config={config}
         onChange={patch}
+        onFocusChange={setFocus}
         onBack={handleBack}
         onNext={handleNext}
-        canGoBack
+        isLastStep={step >= FOCUS_ORDER.length - 1}
       />
     </div>
   );

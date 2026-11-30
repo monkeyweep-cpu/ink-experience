@@ -18,6 +18,6 @@ export const INK_COLORS = [
 ] as const;
 
 export const SKIN_TONES = {
-  woman: "#c9a88a",
-  man: "#b08968",
+  woman: "#d4b396",
+  man: "#b89272",
 } as const;

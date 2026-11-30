@@ -19,15 +19,14 @@ export function Hero({ onEnter }: HeroProps) {
       id="top"
       aria-label="Introducción"
     >
+      <div className="hero__visual" aria-hidden />
       <div className="hero__atmosphere" aria-hidden>
-        <div className="hero__orb" />
-        <div className="hero__orb hero__orb--soft" />
+        <div className="hero__warm" />
         <div className="hero__grain" />
         <div className="hero__vignette" />
-        <div className="hero__rule" />
       </div>
       <div className="hero__content">
-        <p className="hero__eyebrow">Atelier de tinta</p>
+        <p className="hero__eyebrow">Atelier de tipografía · Privado</p>
         <h1 className="hero__brand">
           THE INK
           <br />
@@ -35,9 +34,13 @@ export function Hero({ onEnter }: HeroProps) {
         </h1>
         <div className="hero__divider" aria-hidden />
         <p className="hero__line">Para siempre</p>
+        <p className="hero__support">
+          Palabras diseñadas para tu cuerpo — proporción, curva y tinta
+          permanente en un estudio silencioso.
+        </p>
         <div className="hero__actions">
           <button type="button" className="hero__cta" onClick={handleEnter}>
-            Comenzar
+            Comenzar experiencia
           </button>
           <button
             type="button"
