@@ -1,11 +1,11 @@
 import { useReveal } from "../hooks/useReveal";
 
-/** Each cell uses a distinct typeface — not the same cursive repeated. */
+/** Cada celda usa una tipografía distinta — muestras en español. */
 const PIECES = [
   {
-    text: "Pura Vida",
+    text: "Haz que todo desaparezca",
     style: "Orquídea",
-    place: "Pecho",
+    place: "Espalda",
     font: "orchid",
   },
   {
@@ -15,19 +15,19 @@ const PIECES = [
     font: "script",
   },
   {
-    text: "Forever",
+    text: "Para siempre",
     style: "Editorial",
     place: "Antebrazo",
     font: "editorial",
   },
   {
-    text: "Still",
+    text: "Silencio",
     style: "Línea fina",
     place: "Clavícula",
     font: "fineline",
   },
   {
-    text: "Voyage",
+    text: "Viaje",
     style: "Gótica",
     place: "Pantorrilla",
     font: "blackletter",

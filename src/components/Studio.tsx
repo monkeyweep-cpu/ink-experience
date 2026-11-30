@@ -9,26 +9,24 @@ export function Studio() {
         <div className="studio__copy">
           <p className="section__eyebrow">El estudio</p>
           <h2 className="section__title">
-            Tinta a medida,
+            Un atelier,
             <br />
-            con calma
+            no una clínica
           </h2>
           <p className="section__body">
-            THE INK EXPERIENCE es un atelier privado de tipografía sobre piel y
-            línea fina. Diseñamos pensando en el cuerpo — proporción, curva y
-            permanencia — para que cada marca se sienta inevitable al tocar la
-            piel.
+            THE INK EXPERIENCE es un espacio privado de tipografía sobre piel.
+            Diseñamos con el cuerpo en mente — proporción, curva y
+            permanencia — para que cada palabra se sienta inevitable.
           </p>
           <p className="section__body section__body--muted">
-            Las citas son limitadas. Las consultas, personales. La sala está en
-            silencio a propósito.
+            Citas limitadas. Consultas personales. Silenciosamente, para siempre.
           </p>
         </div>
         <div className="studio__visual" aria-hidden>
           <div className="studio__frame">
-            <span className="studio__script">Para siempre</span>
+            <span className="studio__script">Silenciosamente</span>
             <div className="studio__line" />
-            <p className="studio__caption">Atelier · Tipografía · Piel</p>
+            <p className="studio__caption">Para siempre · Tipografía · Piel</p>
           </div>
         </div>
       </div>
