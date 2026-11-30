@@ -38,7 +38,7 @@ export function Booking({ onExperience }: BookingProps) {
             <textarea
               name="message"
               rows={4}
-              placeholder="Pura Vida · pecho · mediano"
+              placeholder="Haz que todo desaparezca · espalda · Orquídea"
               required
             />
           </label>

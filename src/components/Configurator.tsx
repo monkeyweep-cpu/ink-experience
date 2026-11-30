@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { BodyScene } from "./BodyScene";
 import { Sidebar } from "./Sidebar";
 import type { CameraFocus, TattooConfig } from "../types";
-import { INK_COLORS } from "../types";
+import { DEFAULT_SKIN, INK_COLORS } from "../types";
 
 const FOCUS_ORDER: CameraFocus[] = ["torso", "back", "calf"];
 
@@ -13,11 +13,13 @@ const FOCUS_HINTS: Record<CameraFocus, string> = {
 };
 
 const INITIAL: TattooConfig = {
-  text: "Pura Vida",
-  size: 0.9,
+  text: "Haz que todo desaparezca",
+  size: 0.95,
   inkColor: INK_COLORS[0].value,
-  gender: "woman",
+  gender: "man",
   focus: "torso",
+  fontId: "orchid",
+  skinTone: DEFAULT_SKIN.man,
 };
 
 interface ConfiguratorProps {
@@ -29,7 +31,16 @@ export function Configurator({ onExit }: ConfiguratorProps) {
   const [step, setStep] = useState(0);
 
   const patch = useCallback((p: Partial<TattooConfig>) => {
-    setConfig((c) => ({ ...c, ...p }));
+    setConfig((c) => {
+      const next = { ...c, ...p };
+      // Sync default skin when switching gender if still on previous default
+      if (p.gender && p.gender !== c.gender) {
+        const wasDefault =
+          c.skinTone === DEFAULT_SKIN.woman || c.skinTone === DEFAULT_SKIN.man;
+        if (wasDefault) next.skinTone = DEFAULT_SKIN[p.gender];
+      }
+      return next;
+    });
   }, []);
 
   const setFocus = (focus: CameraFocus) => {
@@ -69,11 +80,11 @@ export function Configurator({ onExit }: ConfiguratorProps) {
 
       <div className="config__stage">
         <div className="config__stage-label">
-          <h2 className="config__heading">Véalo en el cuerpo</h2>
+          <h2 className="config__heading">Míralo en el cuerpo</h2>
           <p className="config__sub">{FOCUS_HINTS[config.focus]}</p>
         </div>
         <BodyScene config={config} />
-        <p className="config__hint">Arrastra para girar</p>
+        <p className="config__hint">Arrastra para girar · cámara cinematográfica</p>
       </div>
 
       <Sidebar

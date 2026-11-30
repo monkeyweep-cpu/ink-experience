@@ -66,13 +66,13 @@ export function Marketing({ onExperience }: MarketingProps) {
         <div className="section__inner experience-cta__inner">
           <p className="section__eyebrow">La experiencia</p>
           <h2 className="section__title" id="exp-cta-title">
-            Pruébalo antes
+            Míralo en el cuerpo
             <br />
-            de la aguja
+            antes de la aguja
           </h2>
           <p className="section__lede">
-            Coloca tus palabras sobre el cuerpo — gira, ajusta tamaño y tinta —
-            y llega a tu cita con la decisión ya hecha.
+            Coloca tus palabras sobre la piel — tipografía, tamaño, tono y zona —
+            con cámara cinematográfica. Llega a tu cita con la decisión hecha.
           </p>
           <button type="button" className="hero__cta" onClick={onExperience}>
             Abrir experiencia 3D

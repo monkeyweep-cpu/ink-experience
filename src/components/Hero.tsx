@@ -26,7 +26,7 @@ export function Hero({ onEnter }: HeroProps) {
         <div className="hero__vignette" />
       </div>
       <div className="hero__content">
-        <p className="hero__eyebrow">Atelier de tipografía · Privado</p>
+        <p className="hero__eyebrow">Silenciosamente</p>
         <h1 className="hero__brand">
           THE INK
           <br />
@@ -35,8 +35,8 @@ export function Hero({ onEnter }: HeroProps) {
         <div className="hero__divider" aria-hidden />
         <p className="hero__line">Para siempre</p>
         <p className="hero__support">
-          Palabras diseñadas para tu cuerpo — proporción, curva y tinta
-          permanente en un estudio silencioso.
+          Tipografía pensada para el cuerpo — proporción, curva y tinta
+          permanente en un atelier privado.
         </p>
         <div className="hero__actions">
           <button type="button" className="hero__cta" onClick={handleEnter}>

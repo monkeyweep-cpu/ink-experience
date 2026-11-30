@@ -1050,7 +1050,10 @@ textarea::placeholder {
   text-transform: uppercase;
   color: var(--text-dim);
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.75;
+  padding: 0.35rem 0.75rem;
+  background: rgba(3, 2, 1, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .sidebar {
@@ -1068,12 +1071,43 @@ textarea::placeholder {
   border-bottom: 1px solid var(--accent-line);
 }
 
+.sidebar__font-cycle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sidebar__font-center {
+  min-width: 0;
+  text-align: center;
+}
+
+.sidebar__font-arrow {
+  width: 2rem;
+  height: 2.4rem;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--text-dim);
+  border: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.sidebar__font-arrow:hover {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+
 .sidebar__font-preview {
   font-family: var(--script);
-  font-size: 2.85rem;
-  line-height: 1;
+  font-size: clamp(1.85rem, 2.6vw, 2.65rem);
+  line-height: 1.05;
   color: var(--text);
   margin-bottom: 0.45rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .sidebar__style-name {
@@ -1081,6 +1115,10 @@ textarea::placeholder {
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--text-dim);
+}
+
+.swatch--skin {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 
 .sidebar__label {

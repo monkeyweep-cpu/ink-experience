@@ -19,14 +19,14 @@ export function Studio() {
             permanencia — para que cada palabra se sienta inevitable.
           </p>
           <p className="section__body section__body--muted">
-            Citas limitadas. Consultas personales. Silencio a propósito.
+            Citas limitadas. Consultas personales. Silenciosamente, para siempre.
           </p>
         </div>
         <div className="studio__visual" aria-hidden>
           <div className="studio__frame">
-            <span className="studio__script">Para siempre</span>
+            <span className="studio__script">Silenciosamente</span>
             <div className="studio__line" />
-            <p className="studio__caption">Atelier · Tipografía · Piel</p>
+            <p className="studio__caption">Para siempre · Tipografía · Piel</p>
           </div>
         </div>
       </div>
